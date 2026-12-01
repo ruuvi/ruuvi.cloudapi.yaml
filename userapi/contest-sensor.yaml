@@ -50,7 +50,11 @@ post:
               description: Optional name for a newly created claim, up to 64 characters.
             description:
               type: string
-              description: Optional description for a newly created claim.
+              description: >
+                Optional description for a newly created claim. When storing a description, the server
+                accepts only Unicode characters in the Basic Multilingual Plane. Supplementary characters,
+                including many emoji, cause the claim to fail with a storage error (HTTP 500). An accepted
+                request for a sensor you already own or a retained replay does not store the description.
             requestId:
               $ref: '../components/schemas/SensorActionRequestId.yaml'
         examples:
